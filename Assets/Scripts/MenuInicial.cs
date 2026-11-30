@@ -24,6 +24,10 @@ public class MenuInicial : MonoBehaviour
     [SerializeField] private Image imagemModoTela;
     [SerializeField] private Sprite[] spritesModoTela;
 
+    [Header("VOLUME")]
+    [SerializeField] private Slider sliderMusica;
+    [SerializeField] private Slider sliderEfeitos;
+
     private int indiceModoTela;
     private int indiceFps;
 
@@ -31,6 +35,9 @@ public class MenuInicial : MonoBehaviour
 
     private void Start()
     {
+        sliderMusica.SetValueWithoutNotify(AudioManager.Instance.Volume("VolMusica"));
+        sliderEfeitos.SetValueWithoutNotify(AudioManager.Instance.Volume("VolEfeitos"));
+
         // FPS
         indiceFps = LimitadorFPS.IndiceAtual();
         AtualizarFps();
@@ -79,19 +86,20 @@ public class MenuInicial : MonoBehaviour
     {
         switch (indiceModoTela)
         {
-            case 0:
-                Screen.fullScreenMode = FullScreenMode.MaximizedWindow;
+            case 0: //tela cheia
+                Screen.fullScreenMode = FullScreenMode.ExclusiveFullScreen;
                 break;
 
-            case 1:
+            case 1: //janela em tela cheia
                 Screen.fullScreenMode = FullScreenMode.FullScreenWindow;
                 break;
 
-            case 2:
+            case 2: //janela
                 Screen.fullScreenMode = FullScreenMode.Windowed;
                 break;
         }
     }
+
     public void BotaoJogar()
     {
         if (painelIntroducao.activeSelf)
@@ -99,6 +107,9 @@ public class MenuInicial : MonoBehaviour
 
         painelIntroducao.SetActive(true);
         video.loopPointReached += AoTerminarVideo;
+
+        AudioManager.Instance.Silenciar(true);
+
         video.Play();
     }
 
@@ -114,6 +125,9 @@ public class MenuInicial : MonoBehaviour
         Time.timeScale = 1f;
         SceneManager.LoadScene(CenaJogoUm);
     }
+
+    public void MudarVolumeMusica(float v) => AudioManager.Instance.DefinirVolume("VolMusica", v);
+    public void MudarVolumeEfeitos(float v) => AudioManager.Instance.DefinirVolume("VolEfeitos", v);
     public void BotaoCreditos() => MostrarPainel(painelCreditos);
     public void BotaoConfiguracoes() => MostrarPainel(painelConfiguracoes);
     public void BotaoVoltarMenu() => MostrarPainel(painelMenu);
