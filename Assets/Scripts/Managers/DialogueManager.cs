@@ -324,7 +324,12 @@ public class DialogueManager : MonoBehaviour
         }
     }
 
-
+    public void VerificarCodigo(string variavel, string valor, string caminho)
+    {
+        story.variablesState[variavel] = valor;
+        IniciarDialogo(caminho);
+        Debug.Log($"Verificando: {variavel} = '{valor}' -> {caminho}");
+    }
     private void Sair()
     {
         if (digitando != null)

@@ -47,6 +47,7 @@ public class RoomManager : MonoBehaviour
     //mostra sala pelo indice, mantendo a parede que o jogador estava olhando
     public void MostrarSala(int indice)
     {
+        TransicaoTelas.Instance.Executar();
         if (indice < 0 || indice >= salas.Count)
             return;
 
@@ -68,12 +69,14 @@ public class RoomManager : MonoBehaviour
 
     public void BotaoEsquerda()
     {
+        TransicaoTelas.Instance.Executar();
         paredeAtual = (paredeAtual + 1) % 4;
         GetChild(paredeAtual);
     }
 
     public void BotaoDireita()
     {
+        TransicaoTelas.Instance.Executar();
         paredeAtual = (paredeAtual - 1 + 4) % 4;
         GetChild(paredeAtual);
     }

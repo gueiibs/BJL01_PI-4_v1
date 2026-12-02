@@ -72,6 +72,9 @@ Acho que é o mapa da escola, posso dar uma olhada.
     Eu não devia sair até resolver <b>tudo isso</b>...
 - 2:
     Ainda não... Eu realmente não deveria sair.
+    
+- 3:
+    Merda.
 - else:
     PORRA.
     CHEG- Eu vou embora daqui, eu não posso. 
@@ -93,24 +96,19 @@ Não tô com sede.
 
 
 
-
+= paredenorte_cofresecretaria
+# Personagem: Elias (EU)
+{ cofre_aberto:
+    Já abri, não tem mais nada.
+    -> END
+- else:
+    Um cofre, melhor eu olhar de perto. #zoom: zoom_cofresecretaria
+}
+-> END
 
 = paredenorte_saidasecretaria
-# Personagem: Elias (EU)
-
-{ viu_pc_navegador == true and viu_pc_email_pascoa == true and viu_pc_email_desconhecido == true and viu_pc_arquivo1 == true and viu_pc_arquivo2 == true and viu_pc_arquivo3 == true and viu_pc_lixeira == true:
-    + [Sair agora] # zoom: zoom_eventosaidasecretaria
-        -> END
-- else:
-    + [Sair agora] # sala: 2
-        -> END
-}
-
-+ [Ficar aqui]
-    # Personagem: Elias (EU)
-    Talvez tenha mais alguma coisa aqui.
-    -> END
-
+# sala: 2
+-> END
 = paredenorte_poster
 # Personagem: Elias (EU)
 <b>"Na campanha contra a violência"</b>.
@@ -126,7 +124,7 @@ Esse relógio tá estranho, parece parado.
 { TemItem("recadosecretaria"):
     A planta é bonita.
 - else:
-    Tem um papel atrás do vaso.
+   Parece que tem um papel atrás do vaso.
 }
 -> END
 
@@ -137,7 +135,6 @@ O tempo tá mudando, acho que vai chover.
 
 = paredeleste_posterturmacaimare
 # Personagem: Elias (EU)
-"<b>Banheiro Feminino</b>".
 "<b>Turma Caimaré, Campeões da liga XXX</b>"...
 Que nome estranho pra uma turma.
 -> END
@@ -172,6 +169,8 @@ Tá trancado.
 Uma foto da Pandora!?
 ...O que isso tá fazendo aqui?
 Será que tinha alguém espalhando cartazes dela?
+# pegar: fotopandora
+Vou levar isso comigo.
 -> END
 
 = paredesul_posters
@@ -398,7 +397,7 @@ Porra, que bagunça.
 
 = paredenorte_esquerda
 # Personagem: Elias (EU)
-Tá completamente torto.
+O que aconteceu aqui?
 -> END
 
 = paredeoeste_prateleira
@@ -415,12 +414,9 @@ Não tem nada de importante aqui.
     Não posso sair ainda. Preciso entender o que aconteceu aqui.
     -> END
 - else:
-    + [Sair] # sala: 3
-        -> END
-    + [Ficar aqui]
-        # Personagem: Elias (EU)
-        Talvez tenha mais alguma coisa aqui.
-        -> END
+    Não volto mais aqui. # sala: 3
+    -> END
+
 }
 
 = paredesul_meio
@@ -437,12 +433,9 @@ Porra, que bagunça.
     Não posso sair ainda. Preciso entender o que aconteceu aqui.
     -> END
 - else:
-    + [Sair] # sala: 3
+    # sala: 3
         -> END
-    + [Ficar aqui]
-        # Personagem: Elias (EU)
-        Talvez tenha mais alguma coisa aqui.
-        -> END
+
 }
   
 = paredesul_pratileiras
@@ -457,12 +450,12 @@ Não posso descansar agora.
 
 = paredeleste_sofa
 # Personagem: Elias (EU)
-Não posso descansar agora.
+Não vou descansar agora.
 -> END
 
 = paredeleste_esquerda
 # Personagem: Elias (EU)
-Tá completamente torto.
+Porra, que bagunça.
 -> END
 
 = paredeleste_quadro
@@ -486,7 +479,8 @@ Tá completamente torto.
 - else:
     { TemItem("cartaomarcelo"):
         Talvez eu consiga usar o cartão aqui...
-        Foi... Que isso?
+        Foi... 
+        Que isso?
 
         { antagonista_apareceu:
             Porra, ele tava certo. Tem uma chave escondida na mesa.
@@ -495,15 +489,12 @@ Tá completamente torto.
         }
 
         Essa deve ser a chave da sala do zelador.
-
-        + [Pegar a chave]
-            # pegar: chavezelador
-            Vou precisar disso.
-            -> END
+        # pegar: chavezelador
+        Vou precisar disso.
+        -> END
 
     - else:
-        Tá trancado aqui. Parece que preciso de algum tipo de identificação para acessar.
-        Posso ver se acho por aí.
+        Trancado, parece que preciso de algum tipo de identificação para acessar. Posso ver se acho por aí.
         -> END
     }
 }
@@ -532,14 +523,9 @@ Não parece ter nada de importante.
 
 = paredeoeste_passagemsalaoprincipal
 # Personagem: Elias (EU)
-Posso voltar se eu quiser.
-+ [Ir] # sala: 3
+Aqui parece ser um corredor. # sala: 3
     -> END
-+ [Ficar aqui]
-    # Personagem: Elias (EU)
-    Melhor eu dar mais uma olhada aqui.
-    -> END
-
+    
 = paredeoeste_quadro
 # Personagem: Elias (EU)
 Não parece ter nada de importante.
@@ -547,7 +533,12 @@ Não parece ter nada de importante.
 
 = paredeoeste_mesaoutro
 # Personagem: Elias (EU)
-Parece ser a mesa de algum professor.
+{ TemItem("chavezelador"):
+Não tem nada pra mim.
+
+    - else:
+    Parece ser a mesa de algum professor.
+    }
 -> END
 
 = paredesul_sofa
@@ -567,20 +558,15 @@ Não consigo descansar agora.
     -> END
 }
 { not TemItem("chavediretoria"):
-    Sala da Diretoria. Tá trancada.
+    Diretoria. Tá trancada.
     -> END
 }
 A chave encaixou.
-+ [Entrar]
     ~ porta_diretoria_aberta = true
     # Personagem: Elias (EU)
-    Talvez tenha mais alguma coisa. # sala: 6
+    Talvez tenha mais alguma coisa aqui. # sala: 6
     -> END
-+ [Ainda não]
-    # Personagem: Elias (EU)
-    Vou olhar por aí antes.
-    -> END
-
+    
 = paredeleste_quadroesq
 # Personagem: Elias (EU)
 Não parece ter nada de importante.
@@ -612,7 +598,12 @@ Não parece ter nada de importante.
 
 = paredeleste_mesamarcelo
 # Personagem: Elias (EU)
-Parece ser a mesa de algum professor.
+{ TemItem("chavezelador"):
+Não tem mais nada aqui.
+
+    - else:
+    Parece ser a mesa de algum professor.
+    }
 -> END
 
 
@@ -624,37 +615,33 @@ Parece ser a mesa de algum professor.
 
 = paredenorte_porta
 # Personagem: Elias (EU)
-Posso voltar pra lá se eu quiser.
-+ [Ir] # sala: 5
-    -> END
-+ [Ficar aqui]
-    # Personagem: Elias (EU)
-    Melhor eu dar mais uma olhada aqui.
-    -> END
+# sala: 5
+Voltei pra sala dos professores.
+-> END
 
 = paredenorte_poltronadireita
 # Personagem: Elias (EU)
-Não posso descansar agora.
+Não vou conseguir descansar agora.
 -> END
 
 = paredenorte_poltronaesquerda
 # Personagem: Elias (EU)
-Não posso descansar agora.
+Não vou conseguir descansar agora.
 -> END
 
-= paredenorte_quadro
+= paredenorte_tv
 # Personagem: Elias (EU)
-.
+Nossa, uma Tela plana... chique.
 -> END
 
 = paredeoeste_armario
 # Personagem: Elias (EU)
-.
+Só algumas tralhas.
 -> END
 
 = paredeoeste_janela
 # Personagem: Elias (EU)
-Não tenho motivo pra abrir aqui.
+Agora posso abrir. //fazer jumpscare antagonista
 -> END
 
 = paredesul_computador
@@ -664,28 +651,444 @@ Posso dar uma olhada.
 
 = paredeleste_pratileiraleste
 # Personagem: Elias (EU)
-.
+{ TemItem("chavemesadiretor"):
+Não parece ter mais nada aqui.
+    - else:
+    Posso olhar mais de perto. # zoom: zoom_pratilheiradiretoria
+    }
 -> END
 
-= paredeleste_escrivaninhaleste
-# Personagem: Elias (EU)
-.
--> END
 
 = paredeleste_tocafitas
 # Personagem: Elias (EU)
-Um toca-fitas...
-+ [Ver de perto] # zoom: zoom_tocafitas
+Um toca-fitas... # zoom: zoom_tocafitas
+-> END
+
+// ================================================
+// 7 - CORREDOR
+// ================================================
+
+=== 7_corredor ===
+
+= paredenorte_porta
+A porta parece emperrada...
+-> END
+
+= paredeoeste_passagemsala8
+Vou dar uma olhada aqui.
+# sala: 8
+-> END
+
+= paredeoeste_portaesq
+Algumas portas na esquerda... o que é aquilo perto da porta?
+-> END
+
+= paredeoeste_portadir
+Tem algumas portas na direita.
+-> END
+
+= paredesul_porta
+Tá trancada, pela janela não parece ter nada útil dentro.
+-> END
+
+= paredesul_pelucia
+A pelucia dela...
+-> END
+
+= paredeleste_passagemsala2
+# sala: 2
+-> END
+
+// ================================================
+// 8 - LOBBY
+// ================================================
+
+=== 8_lobby ===
+
+= paredenorte_passagemsalarefeitorio
+# sala: 9
+-> END
+
+= paredenorte_identificacaorefeitorio
+Tá escrito que é o refeitório.
+-> END
+
+= paredeoeste_tabuas
+Tá tampado com um monte de tabuas de madeira.
+O que tem alí dentro?
+-> END
+
+= paredeoeste_passagemcelas
+Tá trancada.
+-> END
+
+= paredeoeste_leitor
+{ portalobby_aberta:
+    Não tenho mais o que fazer aqui.
     -> END
-+ [Ignorar]
-    # Personagem: Elias (EU)
-    Agora não.
-    -> END
+    
+- else:
+# zoom: zoom_leitorlobby
+-> END
+}
+
+
+= paredesul_passagemsalamedica
+# sala: 10
+-> END
+
+= paredesul_identificacaomedica
+Tá escrito que é a sala médica.
+-> END
+
+= paredeleste_passagecorredor
+# sala: 7
+-> END
+
+// ================================================
+// 9 - REFEITORIO
+// ================================================
+
+=== 9_refeitorio ===
+
+= paredenorte_bagunca
+# Personagem: Elias (EU)
+Que bagunça... Parece ter rolado uma briga aqui.
+-> END
+
+= paredenorte_quadromenu
+Tem um cardápio com menu de comidas da semana. A data é <b>xxx</b>.
+-> END
+
+= paredenorte_mesa
+Uma mesa de refeitório, nada por aqui.
+-> END
+
+= paredeoeste_geladeira
+Não tem nada aqui dentro, mesmo se tivesse, eu não conseguiria comer nada.
+-> END
+
+= paredeoeste_fogao
+Tá muito sujo, parece um fogão industrial.
+-> END
+
+= paredeoeste_mesa
+A mesa tá cheia de poeira.
+-> END
+
+
+= paredesul_quadro
+Não parece ter nada de importante aqui.
+-> END
+
+= paredesul_passagemsala8
+# sala: 8
+-> END
+
+= paredeleste_lixeiras
+Algumas tem restos organixos que nem se decomporam ainda, outras tão vazias e com cheiro azedo.
+-> END
+
+= paredeleste_quadro
+Um quadro sobre a reciclagem... 
+Chega a ser ironico um lugar assim se importar com o mundo.
+-> END
+
+= paredeleste_cacamba
+# zoom: zoom_cacambarefeitorio
+-> END
+
+// ================================================
+// 8 - MEDICA
+// ================================================
+
+
+// ================================================
+// 10 - MEDICA
+// ================================================
+
+// ================================================
+// 10 - MEDICA
+// ================================================
+
+=== 10_medica ===
+
+= paredenorte_bagunca
+Que bagunça... o que rolou aqui?
+-> END
+
+= paredenorte_passagemsala8
+# sala: 8
+-> END
+
+= paredeoeste_kit
+Uns curativos velhos, tem uma agulha quebrada também.
+Não acho que vai ser útil pra mim.
+-> END
+
+= paredeoeste_prateleira
+Não tem nada além de poeira...
+-> END
+
+= paredesul_mesa
+Parece que alguém passou por aqui a pouco tempo, quase não tem poeira por aqui.
+Tem um papel aqui em cima.
+# pegar: prontuario082
+É um prontuario médico.
+-> END
+
+= paredesul_maca
+*UGH-*... que fedor.
+Porra, tem sangue velho espalhado na maca...
+-> END
+
+= paredeleste_escrivaninha
+Nada além de um bando de poeira e cheiro de mofo.
+-> END
+
+= paredeleste_armario
+Não parece ter nad- Calma.
+Tem alguma coisa colada na porta.
+Outra fita?
+# pegar: fita037
+-> END
+
+= paredeleste_refrigerador
+Tem alguns frascos para injeção, não tenho a menor ideia do que significa.
+-> END
+
+// ================================================
+// 11 - CELAS
+// ================================================
+
+=== 11_celas ===
+
+//senha = 1921
+
+= paredenorte_computador
+Um computador... Parece fazer as outras telas funcionarem.
+-> END
+
+= paredenorte_monitorum
+É uma camera pra secretaria.
+Tem o número x marcado na tela.
+-> END
+
+= paredenorte_monitordois
+É uma camera pra sala do zelador.
+Tem o número x marcado na tela.
+-> END 
+
+= paredenorte_monitortres
+A tela tá toda quebrada, ainda dá pra ver um pouco...
+É uma camera pra entrada do porão, bem no quadro.
+-> END
+
+= paredenorte_monitorquatro
+É uma camera pra sala dos professores.
+Tem o número x marcado na tela.
+-> END
+
+= paredenorte_monitorcinco
+É uma camera pra diretoria.
+Tem o número x marcado na tela.
+-> END
+
+= paredeoeste_cela
+Dialogo com filha.
+-> END
+
+= paredeoeste_leitor
+Tem senha.
+-> END
+
+= paredesul_lousa
+Planos do antagonista
+-> END
+
+= paredesul_quadro
+Não parece ter nada de útil aqui.
+-> END
+
+= paredeleste_tabuas
+Tem um monte de tabuas na porta, ele não queria que ela visse algo.
+-> END
+
+= paredeleste_porta
+# sala: 8
+-> END
 
 
 // ================================================
 // ZOOMS E INSPEÇÕES
 // ================================================
+
+=== zoom_cacambarefeitorio ===
+
+= cacamba
+.
+-> END
+
+
+=== zoom_leitorlobby ===
+
+= leitor
+{ portalobby_aberta:
+    # Personagem: Elias (EU)
+    Posso ir pra lá agora.
+    # sala: 11
+    -> END
+}
+# Personagem: Elias (EU)
+Tá trancado. Preciso descobrir a combinação.
+-> END
+
+
+= confirmacao
+{ codigocofre == "0000":
+    ~ cofre_aberto = true
+    # Personagem: Elias (EU)
+    Foi.
+    -> END
+- else:
+    # Personagem: Elias (EU)
+    Não foi... tenho que tentar outra combinação.
+}
+-> END
+
+=== zoom_tocafitas ===
+
+= tocafitas
+{ TemItem("fita105") or TemItem("fita037") or TemItem("fita082"):
+    Qual fita eu quero ouvir?
+
+    { TemItem("fita105"):
+        + [Reproduzir fita 105]
+            ~ fita_tocada = "105"
+            -> reproduzir_fita
+    }
+
+    { TemItem("fita037"):
+        + [Reproduzir fita 037]
+            ~ fita_tocada = "037"
+            -> reproduzir_fita
+    }
+
+    { TemItem("fita082"):
+        + [Reproduzir fita 082]
+            ~ fita_tocada = "082"
+            -> reproduzir_fita
+    }
+
+- else:
+    Não tenho nenhuma fita para colocar aqui.
+    -> END
+}
+
+= reproduzir_fita
+# Personagem: Elias (EU)
+
+{ fita_tocada == "105":
+    Vou ver o que tem nessa fita...
+    -> END
+- else:
+    { fita_tocada == "037":
+        Vou ver o que tem nessa fita...
+        -> END
+    - else:
+        Vou ver o que tem nessa fita...
+        -> END
+    }
+}
+
+
+=== zoom_cofresecretaria ===
+
+= cofresecretaria
+{ cofre_aberto:
+    # Personagem: Elias (EU)
+    Não parece ter mais nada aqui.
+    -> END
+}
+# Personagem: Elias (EU)
+Tá trancado. Preciso descobrir a combinação.
+-> END
+
+
+= confirmacao
+{ codigocofre == "1715":
+    ~ cofre_aberto = true
+    # Personagem: Elias (EU)
+    Abriu!
+    Tem uma chave aqui dentro.
+    # pegar: chavediretoria
+    Não parece ter mais nada aqui.
+- else:
+    # Personagem: Elias (EU)
+    Não foi, deve tá errado.
+}
+-> END
+
+=== zoom_cofrecelas ===
+
+= cofrecelas
+{ cofre_aberto:
+    # Personagem: Elias (EU)
+    Não parece ter mais nada aqui.
+    -> END
+}
+# Personagem: Elias (EU)
+Tá trancado. Preciso descobrir a combinação.
+Onde será que tá?
+-> END
+
+
+= confirmacao
+{ codigocofre == "0000":
+    ~ cofre_aberto = true
+    # Personagem: Elias (EU)
+    Finalmente, abriu.
+    Uma fita... mais uma.
+    # pegar: fita082
+    Não parece ter mais nada aqui.
+- else:
+    # Personagem: Elias (EU)
+    Tá errado.
+}
+-> END
+
+=== zoom_pratilheiradiretoria ===
+
+= livroum
+"Arte Digital, Faculdade Séilèm", parece um livro sobre arte e jogos.
+Nada de importante nisso.
+-> END
+= livrodois
+""
+Nada de importante nisso.
+-> END
+
+= livrotres
+""
+Nada de importante ni=== knotName ===
+This is the content of the knot.
+-> END
+sso.
+-> END
+
+= livroquatro
+""
+Nada de importante nisso.
+-> END
+
+= livrofalso
+"A luta contra a desigu- espera, por que esse livro tá tão leve?
+Parece oco...
+Tem algo dentro.
+#pegar: chavemesadiretoria
+Parece com a fechadura da mesa daqui.
+-> END
+
 
 === zoom_plantaportasecretaria ===
 
@@ -712,7 +1115,6 @@ Isso é algum tipo de piada?
 = mapaescolanormal
 # Personagem: Elias (EU)
 É o mapa da escola.
-+ [Pegar]
     ~ tem_mapanormal = true
     # Personagem: Elias (EU)
     Isso pode ser útil. # mapa
@@ -829,14 +1231,15 @@ Está vazia.
     # Personagem: Elias (EU)
     Que porra é essa?
     Caralho... o que tá acontecendo?
+    MERDA.
     FODA-SE, EU VOU LIGAR PRA POLÍCIA.
 
     # Personagem: ???
     NÃO.
-    NÃO.
+    ELES NÃO ENTENDEM.
     NÃO.
     ELES NÃO ENTENDEM.
-    ELES NÃO ENTENDEM.
+    NÃO.
     ELES NÃO ENTENDEM.
 
     # Personagem: Elias (EU)

@@ -38,6 +38,8 @@ public class ZoomManager : MonoBehaviour
 
     public void Abrir(GameObject painel)
     {
+        TransicaoTelas.Instance.Executar();
+
         pilha.Push(painel);
         painel.transform.SetAsLastSibling(); //desenha por cima do zoom anterior
         painel.SetActive(true);
@@ -48,6 +50,8 @@ public class ZoomManager : MonoBehaviour
     //ligue no OnClick do BotaoVoltar
     public void Voltar()
     {
+        TransicaoTelas.Instance.Executar();
+
         if (!Aberto || DialogueManager.Instance.Aberto)
             return;
 

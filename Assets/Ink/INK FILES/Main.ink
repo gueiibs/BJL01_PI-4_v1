@@ -8,6 +8,18 @@ VAR tem_mapanormal = false
 VAR antagonista_apareceu = false
 VAR tentativas_saida = 0
 VAR viu_corpozelador = false
+VAR fita_tocada = ""
+
+
+VAR codigocofre = ""
+VAR cofre_aberto = false
+VAR codigoporta = ""
+VAR portalobby_aberta = false
+VAR codigocela = ""
+VAR portacela_aberta = false
+
+
+
 
 VAR viu_pc_navegador = false
 VAR viu_pc_email_pascoa = false
